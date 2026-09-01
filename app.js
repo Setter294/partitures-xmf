@@ -28,11 +28,11 @@ async function comprovarSessio() {
   pintarZonaSessio();
 }
 
+let esAdminPart = false;
 async function carregarRol() {
-  if (!usuariActual) { rolActual = null; return; }
-  const { data, error } = await supabase
-    .from('perfiles').select('rol').eq('id', usuariActual.id).limit(1);
-  rolActual = (!error && data && data.length > 0) ? data[0].rol : 'miembro';
+  if (!usuariActual) { esAdminPart = false; return; }
+  const { data, error } = await supabase.rpc('es_admin_partitures');
+  esAdminPart = (!error && data === true);
 }
 
 function estaLoguejat() { return usuariActual !== null; }
@@ -42,7 +42,7 @@ function pintarZonaSessio() {
     el('btn-login').style.display = 'none';
     el('info-usuari').style.display = 'flex';
     let etiqueta = usuariActual.email;
-    if (rolActual === 'admin') etiqueta += ' · admin';
+    if (esAdminPart) etiqueta += ' · admin';
     el('usuari-email').textContent = etiqueta;
   } else {
     el('btn-login').style.display = 'block';
