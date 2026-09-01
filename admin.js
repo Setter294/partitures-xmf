@@ -15,12 +15,12 @@ async function iniciar() {
     return;
   }
   usuari = data.session.user;
-  const { data: p } = await supabase.from('perfiles').select('rol').eq('id', usuari.id).limit(1);
-  rol = (p && p.length > 0) ? p[0].rol : 'miembro';
+  const { data: esAdmin } = await supabase.rpc('es_admin_partitures');
+  const admin = (esAdmin === true);
 
   el('carregant').style.display = 'none';
   el('contingut').style.display = 'block';
-  if (rol === 'admin') {
+  if (admin) {
     el('tab-cataleg').style.display = 'block';
     el('tab-logs').style.display = 'block';
   }
