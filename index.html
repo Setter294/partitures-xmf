@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partitures · Xaranga Me'n Fot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estils.css">
+</head>
+<body>
+  <div class="capcalera">
+    <div class="capcalera-top">
+      <div>
+        <h1>Partitures</h1>
+        <div class="sub">Xaranga Me'n Fot</div>
+      </div>
+      <div id="zona-sessio">
+        <button id="btn-login" class="btn-sessio">Iniciar sessió</button>
+        <div id="info-usuari" style="display:none">
+          <span id="usuari-email"></span>
+          <a href="admin.html" class="btn-sessio-petit" style="text-decoration:none">Sol·licituds</a>
+          <button id="btn-logout" class="btn-sessio-petit">Eixir</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="carpeta-info" id="carpeta-info" style="display:none">
+      <div class="carpeta-num" id="carpeta-num">–</div>
+      <div class="carpeta-detall">
+        <div class="nom" id="carpeta-nom">Carpeta</div>
+        <div class="meta" id="carpeta-meta"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div id="carregant" class="carregant">Carregant carpeta…</div>
+    <div id="contingut" style="display:none">
+      <div id="avis-anonim" class="avis-anonim" style="display:none">
+        No has iniciat sessió: els teus canvis s'enviaran com a <b>sol·licituds</b> per aprovar.
+      </div>
+
+      <div class="resum">
+        <div class="caixa te" data-scroll="sec-te"><div class="num" id="n-te">0</div><div class="lab">Té</div></div>
+        <div class="caixa falta" data-scroll="sec-falta"><div class="num" id="n-falta">0</div><div class="lab">Et falta</div></div>
+        <div class="caixa sobra" data-scroll="sec-sobra"><div class="num" id="n-sobra">0</div><div class="lab">De més</div></div>
+      </div>
+
+      <div class="seccio" id="sec-falta">
+        <h2>&#9888;&#65039; Et falta <span class="comptador" id="c-falta">0</span></h2>
+        <ul class="llista falta" id="llista-falta"></ul>
+      </div>
+
+      <div class="seccio" id="sec-sobra">
+        <h2>&#10060; De m&eacute;s <span class="comptador" id="c-sobra">0</span></h2>
+        <ul class="llista sobra" id="llista-sobra"></ul>
+      </div>
+
+      <div class="seccio" id="sec-te">
+        <h2>&#9989; Tens <span class="comptador" id="c-te">0</span></h2>
+        <ul class="llista te" id="llista-te"></ul>
+      </div>
+    </div>
+  </main>
+
+  <div id="modal-login" class="modal-fons" style="display:none">
+    <div class="modal-caixa">
+      <h3>Iniciar sessió</h3>
+      <input type="email" id="login-email" placeholder="Correu electrònic" autocomplete="email">
+      <input type="password" id="login-password" placeholder="Contrasenya" autocomplete="current-password">
+      <div id="login-error" class="login-error" style="display:none"></div>
+      <div class="modal-botons">
+        <button id="login-cancelar" class="btn-secundari">Cancel&middot;lar</button>
+        <button id="login-entrar" class="btn-principal">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-confirmar" class="modal-fons" style="display:none">
+    <div class="modal-caixa">
+      <h3 id="conf-titol">Confirmar</h3>
+      <p id="conf-text" class="conf-text"></p>
+      <div class="modal-botons">
+        <button id="conf-cancelar" class="btn-secundari">Cancel&middot;lar</button>
+        <button id="conf-acceptar" class="btn-principal">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
