@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.xarangamenfot.app",
+      "sha256_cert_fingerprints": [
+        "15:0E:5D:2B:49:2F:4A:67:C5:39:13:0C:FF:B9:53:C2:04:9E:EC:7E:44:1B:DB:CA:A7:1E:50:34:6F:36:A3:DE"
+      ]
+    }
+  }
+]
