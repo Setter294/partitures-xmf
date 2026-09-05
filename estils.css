@@ -240,3 +240,22 @@ html { scroll-behavior: smooth; }
   border-radius: 12px; font-family: 'Inter', sans-serif; font-size: 0.95rem;
 }
 .afegir-canco input:focus { outline: none; border-color: var(--fucsia); }
+
+/* ---- Responsive: evitar scroll lateral ---- */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+* { max-width: 100%; }
+
+@media (max-width: 480px) {
+  .capcalera { padding: 20px 16px 28px; }
+  .capcalera h1 { font-size: 1.3rem; }
+  main { padding: 16px 12px 50px; }
+  .item { font-size: 0.9rem; padding: 11px 12px; }
+  .btn-accio { padding: 6px 11px; font-size: 0.78rem; }
+  .resum .num { font-size: 1.3rem; }
+  /* La capçalera en mòbil: que no es trenque */
+  .capcalera-top { flex-wrap: wrap; }
+  #info-usuari { flex-wrap: wrap; gap: 6px; }
+}
