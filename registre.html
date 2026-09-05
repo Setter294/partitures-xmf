@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Completar perfil · Xaranga Me'n Fot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estils.css">
+</head>
+<body>
+  <div class="capcalera">
+    <div class="capcalera-top">
+      <div>
+        <h1>Completa el teu perfil</h1>
+        <div class="sub">Xaranga Me'n Fot</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div id="carregant" class="carregant">Comprovant invitació…</div>
+
+    <div id="no-valid" style="display:none">
+      <div class="error-box">
+        Aquest enllaç no és vàlid o ha caducat. Demana una nova invitació.
+      </div>
+    </div>
+
+    <div id="formulari" style="display:none">
+      <div style="background:white; border-radius:18px; padding:22px; box-shadow:0 2px 12px rgba(0,0,0,0.06); max-width:420px; margin:0 auto;">
+        <p style="color:var(--gris-text); margin-bottom:18px; font-size:0.92rem;">
+          Benvingut/da! Posa una contrasenya i les teues dades per acabar.
+        </p>
+        <label style="font-size:0.85rem; font-weight:600; color:var(--gris-text);">Nom</label>
+        <input type="text" id="nom" placeholder="El teu nom" style="width:100%; padding:12px 14px; margin:6px 0 14px; border:1.5px solid #e0d0da; border-radius:12px; font-family:'Inter',sans-serif;">
+
+        <label style="font-size:0.85rem; font-weight:600; color:var(--gris-text);">Nom d'usuari</label>
+        <input type="text" id="usuari" placeholder="Un nom d'usuari" style="width:100%; padding:12px 14px; margin:6px 0 14px; border:1.5px solid #e0d0da; border-radius:12px; font-family:'Inter',sans-serif;">
+
+        <label style="font-size:0.85rem; font-weight:600; color:var(--gris-text);">Contrasenya</label>
+        <input type="password" id="password" placeholder="Mínim 6 caràcters" style="width:100%; padding:12px 14px; margin:6px 0 14px; border:1.5px solid #e0d0da; border-radius:12px; font-family:'Inter',sans-serif;">
+
+        <div id="error-msg" class="login-error" style="display:none"></div>
+
+        <button id="btn-guardar" class="btn-principal" style="width:100%; margin-top:8px;">Guardar i entrar</button>
+      </div>
+    </div>
+
+    <div id="fet" style="display:none">
+      <div style="background:#e9fbf4; border:1px solid var(--verd); color:#00734f; padding:20px; border-radius:14px; text-align:center; max-width:420px; margin:0 auto;">
+        <div style="font-size:2rem; margin-bottom:8px;">✓</div>
+        Perfil completat! Ja pots tancar aquesta pàgina i usar l'app o la web.
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" style="display:none"></div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://bqhzvyviagiwfvkyfxio.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxaHp2eXZpYWdpd2Z2a3lmeGlvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc0MzI5NDgsImV4cCI6MjEwMzAwODk0OH0.jaV9-Adivkg7wZYDxPuR9NHzidEp1pW-Nj9dEshXaTc';
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const el = (id) => document.getElementById(id);
+
+// En obrir la pàgina, Supabase processa el token de la invitació de la URL.
+// Comprovem si hi ha sessió (la invitació crea una sessió temporal).
+async function comprovar() {
+  // Donar un moment perquè la llibreria processe el hash de la URL
+  await new Promise(r => setTimeout(r, 800));
+  const { data } = await supabase.auth.getSession();
+  el('carregant').style.display = 'none';
+  if (data.session) {
+    el('formulari').style.display = 'block';
+  } else {
+    el('no-valid').style.display = 'block';
+  }
+}
+
+el('btn-guardar').addEventListener('click', async () => {
+  const nom = el('nom').value.trim();
+  const usuari = el('usuari').value.trim();
+  const password = el('password').value;
+
+  if (!nom || !usuari || !password) {
+    mostrarError('Omple tots els camps.');
+    return;
+  }
+  if (password.length < 6) {
+    mostrarError('La contrasenya ha de tindre mínim 6 caràcters.');
+    return;
+  }
+
+  el('btn-guardar').disabled = true;
+
+  try {
+    // 1. Establir la contrasenya
+    const { error: e1 } = await supabase.auth.updateUser({ password });
+    if (e1) throw e1;
+
+    // 2. Obtenir l'usuari actual
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error('No s\'ha pogut identificar l\'usuari');
+
+    // 3. Crear/actualitzar el perfil amb nom i usuari
+    const { error: e2 } = await supabase.from('perfiles').upsert({
+      id: user.id,
+      nombre: nom,
+      usuari: usuari,
+    }, { onConflict: 'id' });
+    if (e2) throw e2;
+
+    el('formulari').style.display = 'none';
+    el('fet').style.display = 'block';
+  } catch (err) {
+    mostrarError('Error: ' + (err.message || err));
+    el('btn-guardar').disabled = false;
+  }
+});
+
+function mostrarError(msg) {
+  const e = el('error-msg');
+  e.textContent = msg;
+  e.style.display = 'block';
+}
+
+comprovar();
+</script>
+</body>
+</html>
