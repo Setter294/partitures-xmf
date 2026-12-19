@@ -3,73 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin · Partitures</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estils.css">
+<title>Partitures · Xaranga Me'n Fot</title>
+<script>
+  // Les pegatines NFC apunten ací: passem a la web nova mantenint ?carpeta=N
+  location.replace('https://partitures.paucs.org/admin.html' + location.search);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://partitures.paucs.org/admin.html"></noscript>
 </head>
-<body>
-  <div class="capcalera">
-    <div class="capcalera-top">
-      <div>
-        <h1>Gestió</h1>
-        <div class="sub">Xaranga Me'n Fot</div>
-      </div>
-      <a href="index.html" class="btn-sessio" style="text-decoration:none">← Tornar</a>
-    </div>
-  </div>
-
-  <main>
-    <div id="carregant" class="carregant">Carregant…</div>
-
-    <div id="no-permes" style="display:none">
-      <div class="error-box">Cal iniciar sessió per accedir a aquesta pàgina.</div>
-    </div>
-
-    <div id="contingut" style="display:none">
-      <!-- Pestanyes -->
-      <div class="tabs">
-        <button class="tab actiu" data-tab="solicituds">Sol·licituds</button>
-        <button class="tab" data-tab="cataleg" id="tab-cataleg" style="display:none">Catàleg</button>
-        <button class="tab" data-tab="logs" id="tab-logs" style="display:none">Registre</button>
-      </div>
-
-      <!-- SOL·LICITUDS -->
-      <div id="panel-solicituds" class="panel">
-        <div id="solicituds-buit" class="buit-msg" style="display:none">No hi ha sol·licituds pendents.</div>
-        <ul class="llista" id="llista-solicituds"></ul>
-      </div>
-
-      <!-- CATÀLEG (només admin) -->
-      <div id="panel-cataleg" class="panel" style="display:none">
-        <div class="afegir-canco">
-          <input type="text" id="nova-canco" placeholder="Nova cançó al catàleg…">
-          <button id="btn-afegir-canco" class="btn-principal" style="flex:0 0 auto; padding:12px 18px">Afegir</button>
-        </div>
-        <ul class="llista" id="llista-cataleg"></ul>
-      </div>
-
-      <!-- LOGS -->
-      <div id="panel-logs" class="panel" style="display:none">
-        <ul class="llista" id="llista-logs"></ul>
-      </div>
-    </div>
-  </main>
-
-  <div id="modal-confirmar" class="modal-fons" style="display:none">
-    <div class="modal-caixa">
-      <h3 id="conf-titol">Confirmar</h3>
-      <p id="conf-text" class="conf-text"></p>
-      <div class="modal-botons">
-        <button id="conf-cancelar" class="btn-secundari">Cancel&middot;lar</button>
-        <button id="conf-acceptar" class="btn-principal">Confirmar</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" style="display:none"></div>
-
-  <script type="module" src="admin.js"></script>
+<body style="font-family:sans-serif;background:#FCE4EF;text-align:center;padding-top:40vh">
+  <a href="https://partitures.paucs.org/">Anant a les partitures…</a>
 </body>
 </html>
